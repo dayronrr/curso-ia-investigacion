@@ -69,6 +69,10 @@
   .tipo.pdf{background:var(--rojo)} .tipo.docx{background:#2B5797} .tipo.pptx{background:#C4501F} .tipo.plugin{background:var(--ambar);color:var(--texto)}
   .pronto{color:var(--suave);font-style:italic;font-size:.93rem;margin-top:14px}
 
+  .entrega{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid var(--linea);border-left:6px solid var(--rojo);border-radius:12px;padding:18px 22px;margin:0 0 22px}
+  .entrega span{color:var(--suave);font-size:.95rem}
+  .boton-entrega{display:inline-block;background:var(--rojo);color:#fff;text-decoration:none;font-weight:600;padding:11px 20px;border-radius:8px}
+  .boton-entrega:hover{background:var(--rojo-osc)}
   .recurso{display:flex;flex-direction:column;gap:10px}
   .recurso p{margin:0;color:var(--suave);font-size:.95rem}
   .recurso .boton{align-self:flex-start}
@@ -133,7 +137,7 @@
       <div class="tarjeta"><h3>Requisitos</h3>Laptop o computador, una cuenta de correo y un tema de investigación propio con resultados.</div>
       <div class="tarjeta"><h3>Producto final</h3>Ponencia en formato CICPE2026 con declaración de uso de IA, y cuaderno de investigación asistida.</div>
       <div class="tarjeta"><h3>Documento de referencia</h3>El temario completo, con contenidos, evaluación y recursos.
-        <div class="materiales"><a class="boton" href="GENERALIDADES/TEMARIO.docx" download><span class="tipo docx">DOCX</span> Temario</a></div>
+        <div class="materiales"><a class="boton" href="GENERALIDADES/TEMARIO.pdf" target="_blank" rel="noopener"><span class="tipo pdf">PDF</span> Temario</a></div>
       </div>
     </div>
     <h3 style="color:var(--gris)">Resultados de aprendizaje</h3>
@@ -173,9 +177,8 @@
         </table></div>
         <div class="materiales">
           <a class="boton" href="TALLER%201/DIAPOSITIVAS/Taller_1_Fundamentos_IA.pdf" target="_blank" rel="noopener"><span class="tipo pdf">PDF</span> Diapositivas del Taller 1</a>
-          <a class="boton" href="TALLER%201/DIAPOSITIVAS/Taller_1_Fundamentos_IA.pptx" download><span class="tipo pptx">PPTX</span> Diapositivas (editable)</a>
-          <a class="boton" href="TALLER%201/RECURSOS/INSTRUCCIONES%20CLAUDE.docx" download><span class="tipo docx">DOCX</span> Instrucciones para Claude</a>
-          <a class="boton" href="TALLER%201/RECURSOS/Herramientas_IA_Investigacion_Redaccion.docx" download><span class="tipo docx">DOCX</span> Herramientas de IA</a>
+          <a class="boton" href="TALLER%201/RECURSOS/INSTRUCCIONES%20CLAUDE.pdf" target="_blank" rel="noopener"><span class="tipo pdf">PDF</span> Instrucciones para Claude</a>
+          <a class="boton" href="TALLER%201/RECURSOS/Herramientas_IA_Investigacion_Redaccion.pdf" target="_blank" rel="noopener"><span class="tipo pdf">PDF</span> Herramientas de IA</a>
         </div>
       </div>
     </details>
@@ -233,12 +236,12 @@
       <div class="tarjeta recurso">
         <h3>Instrucciones para Claude</h3>
         <p>Texto de ejemplo para las preferencias de Claude: perfil, uso de evidencia y fuentes, apoyo a la investigación, reproducibilidad y redacción. Adáptelo a su perfil antes de pegarlo.</p>
-        <a class="boton" href="TALLER%201/RECURSOS/INSTRUCCIONES%20CLAUDE.docx" download><span class="tipo docx">DOCX</span> Descargar</a>
+        <a class="boton" href="TALLER%201/RECURSOS/INSTRUCCIONES%20CLAUDE.pdf" target="_blank" rel="noopener"><span class="tipo pdf">PDF</span> Abrir</a>
       </div>
       <div class="tarjeta recurso">
         <h3>Herramientas de IA para la investigación</h3>
         <p>Tabla de herramientas por fase de la investigación, desde la búsqueda de literatura hasta la difusión, con su modelo de acceso y enlace oficial.</p>
-        <a class="boton" href="TALLER%201/RECURSOS/Herramientas_IA_Investigacion_Redaccion.docx" download><span class="tipo docx">DOCX</span> Descargar</a>
+        <a class="boton" href="TALLER%201/RECURSOS/Herramientas_IA_Investigacion_Redaccion.pdf" target="_blank" rel="noopener"><span class="tipo pdf">PDF</span> Abrir</a>
       </div>
       <div class="tarjeta recurso">
         <h3>Plugin de revisión de texto</h3>
@@ -254,8 +257,13 @@
     <h2>Evaluación</h2>
     <p class="intro">Al terminar el curso, cada participante entrega dos productos: la <strong>ponencia asistida por IA</strong> en formato CICPE2026, con su declaración de uso de IA, y el <strong>cuaderno de investigación asistida</strong>, con un registro por cada uso (fecha, herramienta, versión, prompt, resultado y verificación).</p>
 
+    <div class="entrega">
+      <div><strong>Entrega de la evaluación final</strong><br><span>Suba la ponencia y el cuaderno a través del formulario de entrega.</span></div>
+      <a class="boton-entrega" href="https://forms.cloud.microsoft/r/cWFyuCAXmF" target="_blank" rel="noopener">Ir al formulario de entrega →</a>
+    </div>
+
     <div class="materiales" style="margin:0 0 30px">
-      <a class="boton" href="EVALUACI%C3%93N/Enunciado_Evaluacion_Final.docx" download><span class="tipo docx">DOCX</span> Enunciado de la evaluación final</a>
+      <a class="boton" href="EVALUACI%C3%93N/Enunciado_Evaluacion_Final.pdf" target="_blank" rel="noopener"><span class="tipo pdf">PDF</span> Enunciado de la evaluación final</a>
       <a class="boton" href="EVALUACI%C3%93N/Formato_Ponencia_CICPE2026.docx" download><span class="tipo docx">DOCX</span> Formato de ponencia CICPE2026</a>
       <a class="boton" href="EVALUACI%C3%93N/Plantilla_Cuaderno_Investigacion_Asistida.docx" download><span class="tipo docx">DOCX</span> Plantilla del cuaderno</a>
     </div>
