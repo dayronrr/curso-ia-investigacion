@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA generativa para la investigación y la redacción científica · UBE</title>
+<meta name="description" content="Curso de la Universidad Bolivariana del Ecuador: introducción a la IA generativa para la investigación y la redacción científica.">
+<style>
+  :root{
+    --rojo:#E40D2C; --rojo-osc:#B30A22; --gris:#4A4F54; --ambar:#FBAE40;
+    --fondo:#F7F7F8; --tarjeta:#FFFFFF; --linea:#E3E4E6; --texto:#23272B; --suave:#5E646A;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--texto);background:var(--fondo);line-height:1.6}
+  a{color:var(--rojo-osc)}
+  .envoltura{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  header.barra{background:var(--gris);color:#fff;position:sticky;top:0;z-index:10}
+  header.barra .envoltura{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;flex-wrap:wrap}
+  .marca{font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+  .marca span.punto{width:12px;height:12px;border-radius:50%;background:var(--rojo);display:inline-block;box-shadow:16px 0 0 var(--ambar)}
+  .marca b{margin-left:18px}
+  nav a{color:#fff;text-decoration:none;font-size:.92rem;margin-left:18px;opacity:.9}
+  nav a:hover{opacity:1;text-decoration:underline}
+
+  .portada{background:linear-gradient(135deg,var(--rojo) 0%,var(--rojo-osc) 100%);color:#fff;padding:64px 0 56px;position:relative;overflow:hidden}
+  .portada::after{content:"";position:absolute;right:-80px;bottom:-120px;width:340px;height:340px;border-radius:50%;background:var(--ambar);opacity:.22}
+  .etiqueta{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
+  .portada h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;margin:16px 0 12px;max-width:820px}
+  .portada p{max-width:720px;font-size:1.08rem;opacity:.95;margin:0 0 6px}
+  .datos{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;position:relative;z-index:1}
+  .dato{background:rgba(255,255,255,.12);border-radius:10px;padding:10px 16px;min-width:150px}
+  .dato small{display:block;opacity:.8;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+  .dato strong{font-size:1.02rem}
+
+  section{padding:52px 0}
+  section.alterna{background:#fff;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+  h2{font-size:1.65rem;margin:0 0 8px;color:var(--gris)}
+  h2::after{content:"";display:block;width:56px;height:4px;background:var(--rojo);border-radius:2px;margin-top:10px}
+  .intro{color:var(--suave);max-width:760px;margin:14px 0 26px}
+
+  .rejilla{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .tarjeta{background:var(--tarjeta);border:1px solid var(--linea);border-radius:12px;padding:22px}
+  .tarjeta h3{margin:0 0 8px;font-size:1.12rem;color:var(--texto)}
+
+  ul.resultados{padding-left:0;list-style:none;margin:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  ul.resultados li{background:#fff;border:1px solid var(--linea);border-left:4px solid var(--ambar);border-radius:8px;padding:12px 14px}
+
+  .taller{background:#fff;border:1px solid var(--linea);border-radius:12px;margin-bottom:18px;overflow:hidden}
+  .taller summary{cursor:pointer;list-style:none;padding:18px 22px;display:flex;align-items:center;gap:16px}
+  .taller summary::-webkit-details-marker{display:none}
+  .num{flex:none;width:44px;height:44px;border-radius:10px;background:var(--rojo);color:#fff;font-weight:700;display:grid;place-items:center;font-size:1.15rem}
+  .taller summary h3{margin:0;font-size:1.12rem}
+  .taller summary p{margin:2px 0 0;color:var(--suave);font-size:.92rem}
+  .taller summary .flecha{margin-left:auto;color:var(--suave);transition:transform .2s}
+  .taller[open] summary .flecha{transform:rotate(90deg)}
+  .taller .cuerpo{padding:0 22px 22px}
+  table{width:100%;border-collapse:collapse;font-size:.93rem}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--linea);vertical-align:top}
+  th{background:#F1F2F3;color:var(--gris);font-weight:600}
+  td.producto{color:var(--rojo-osc);font-weight:600;white-space:nowrap}
+  .tabla-scroll{overflow-x:auto}
+  .materiales{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+
+  .boton{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:1px solid var(--linea);background:#fff;color:var(--texto);padding:9px 14px;border-radius:8px;font-size:.93rem;font-weight:500}
+  .boton:hover{border-color:var(--rojo);color:var(--rojo-osc)}
+  .boton .tipo{font-size:.72rem;font-weight:700;color:#fff;background:var(--gris);border-radius:4px;padding:2px 6px}
+  .tipo.pdf{background:var(--rojo)} .tipo.docx{background:#2B5797} .tipo.pptx{background:#C4501F} .tipo.plugin{background:var(--ambar);color:var(--texto)}
+  .pronto{color:var(--suave);font-style:italic;font-size:.93rem;margin-top:14px}
+
+  .recurso{display:flex;flex-direction:column;gap:10px}
+  .recurso p{margin:0;color:var(--suave);font-size:.95rem}
+  .recurso .boton{align-self:flex-start}
+
+  .pesos{display:grid;gap:10px}
+  .peso{display:grid;grid-template-columns:minmax(180px,260px) 1fr 52px;align-items:center;gap:12px}
+  .peso .barra{height:12px;background:#ECEDEE;border-radius:6px;overflow:hidden}
+  .peso .barra i{display:block;height:100%;background:var(--rojo);border-radius:6px}
+  .peso strong{text-align:right;color:var(--gris)}
+
+  .normas{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .normas .tarjeta ul{margin:0;padding-left:20px}
+  .normas .si{border-top:4px solid #2E8540}
+  .normas .no{border-top:4px solid var(--rojo)}
+  .aviso{background:#FFF6E6;border:1px solid var(--ambar);border-radius:10px;padding:14px 18px;margin-top:20px;font-size:.95rem}
+
+  footer{background:var(--gris);color:#fff;padding:28px 0;font-size:.9rem}
+  footer .envoltura{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:var(--ambar)}
+
+  @media (max-width:640px){
+    nav{display:none}
+    .peso{grid-template-columns:1fr 48px}
+    .peso .barra{grid-column:1 / -1;order:3}
+  }
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="envoltura">
+    <div class="marca"><span class="punto"></span><b>UBE · Curso de IA</b></div>
+    <nav>
+      <a href="#curso">El curso</a>
+      <a href="#talleres">Talleres</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#evaluacion">Evaluación</a>
+    </nav>
+  </div>
+</header>
+
+<div class="portada">
+  <div class="envoltura">
+    <span class="etiqueta">Universidad Bolivariana del Ecuador</span>
+    <h1>Introducción a la IA generativa para la investigación y la redacción científica</h1>
+    <p>Aplicar herramientas de inteligencia artificial generativa de manera ética, verificable y transparente en la búsqueda de literatura científica y la redacción de ponencias académicas.</p>
+    <p><strong>Docente:</strong> Dayron Rumbaut-Rangel</p>
+    <div class="datos">
+      <div class="dato"><small>Modalidad</small><strong>3 talleres virtuales</strong></div>
+      <div class="dato"><small>Duración</small><strong>20 horas</strong></div>
+      <div class="dato"><small>Sincrónico</small><strong>2 h por taller</strong></div>
+      <div class="dato"><small>Autónomo</small><strong>14 h</strong></div>
+    </div>
+  </div>
+</div>
+
+<section id="curso">
+  <div class="envoltura">
+    <h2>El curso</h2>
+    <p class="intro">Dirigido a docentes e investigadores de la UBE. Cada participante trabaja sobre su propio tema de investigación y, al terminar, entrega una ponencia asistida por IA junto con el cuaderno que documenta cada uso.</p>
+    <div class="rejilla" style="margin-bottom:28px">
+      <div class="tarjeta"><h3>Requisitos</h3>Laptop o computador, una cuenta de correo y un tema de investigación propio con resultados.</div>
+      <div class="tarjeta"><h3>Producto final</h3>Ponencia en formato CICPE2026 con declaración de uso de IA, y cuaderno de investigación asistida.</div>
+      <div class="tarjeta"><h3>Documento de referencia</h3>El temario completo, con contenidos, evaluación y recursos.
+        <div class="materiales"><a class="boton" href="GENERALIDADES/TEMARIO.docx" download><span class="tipo docx">DOCX</span> Temario</a></div>
+      </div>
+    </div>
+    <h3 style="color:var(--gris)">Resultados de aprendizaje</h3>
+    <p class="intro" style="margin-top:4px">Al finalizar el curso, el participante será capaz de:</p>
+    <ul class="resultados">
+      <li>Explicar cómo funciona un modelo de lenguaje y reconocer sus limitaciones.</li>
+      <li>Seleccionar herramientas de IA según la tarea de investigación y criterios de privacidad.</li>
+      <li>Diseñar prompts de investigación estructurados y reutilizables.</li>
+      <li>Buscar, sintetizar y verificar literatura científica con apoyo de IA.</li>
+      <li>Redactar y revisar críticamente un manuscrito manteniendo la autoría y la voz propias.</li>
+      <li>Declarar el uso de IA según las normas de la institución y de las editoriales.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="talleres" class="alterna">
+  <div class="envoltura">
+    <h2>Talleres</h2>
+    <p class="intro">Cada taller deja un producto parcial que forma parte de la entrega final. Haga clic en un taller para ver sus temas.</p>
+
+    <details class="taller" open>
+      <summary>
+        <span class="num">1</span>
+        <div><h3>Fundamentos y uso responsable de la IA</h3><p>Modelos de lenguaje, herramientas, ética, prompts y configuración de Claude</p></div>
+        <span class="flecha">▶</span>
+      </summary>
+      <div class="cuerpo">
+        <div class="tabla-scroll"><table>
+          <tr><th>Tema</th><th>Contenido y actividad</th><th>Producto</th></tr>
+          <tr><td>Bienvenida y encuadre</td><td>Objetivos, dinámica y producto final del curso. Cada participante define el tema de su ponencia.</td><td class="producto">Tema de ponencia</td></tr>
+          <tr><td>¿Qué es un modelo de lenguaje?</td><td>Cómo genera texto un LLM (predicción, ventana de contexto, fecha de corte). Limitaciones: alucinaciones, sesgos, información desactualizada.</td><td></td></tr>
+          <tr><td>Modelos de frontera y mapa de herramientas</td><td>Asistentes conversacionales, herramientas de búsqueda académica y de escritura. Criterios para elegir: calidad, privacidad, costo, acceso a fuentes.</td><td></td></tr>
+          <tr><td>Ética, integridad académica y privacidad</td><td>La IA no es autora; responsabilidad del investigador. Plagio, fabricación de datos y citas, posturas de COPE/ICMJE y lineamientos UBE. Qué no subir: datos sensibles, manuscritos inéditos de terceros, revisiones por pares.</td><td></td></tr>
+          <tr><td>Anatomía de un prompt de investigación</td><td>Rol, contexto, tarea, formato, restricciones y criterios de verificación. Práctica: mejorar un prompt débil paso a paso.</td><td class="producto">Prompt base propio</td></tr>
+          <tr><td>Claude: registro, configuración y ecosistema</td><td>Registro y ajustes con el archivo de instrucciones. Funciones del plan gratuito y de pago.</td><td class="producto">Cuenta configurada</td></tr>
+          <tr><td>Crear un proyecto de investigación</td><td>Proyecto con instrucciones y archivos de contexto de la ponencia. Apertura del cuaderno de investigación asistida.</td><td class="producto">Proyecto + cuaderno</td></tr>
+        </table></div>
+        <div class="materiales">
+          <a class="boton" href="TALLER%201/DIAPOSITIVAS/Taller_1_Fundamentos_IA.pdf" target="_blank" rel="noopener"><span class="tipo pdf">PDF</span> Diapositivas del Taller 1</a>
+          <a class="boton" href="TALLER%201/DIAPOSITIVAS/Taller_1_Fundamentos_IA.pptx" download><span class="tipo pptx">PPTX</span> Diapositivas (editable)</a>
+          <a class="boton" href="TALLER%201/RECURSOS/INSTRUCCIONES%20CLAUDE.docx" download><span class="tipo docx">DOCX</span> Instrucciones para Claude</a>
+          <a class="boton" href="TALLER%201/RECURSOS/Herramientas_IA_Investigacion_Redaccion.docx" download><span class="tipo docx">DOCX</span> Herramientas de IA</a>
+        </div>
+      </div>
+    </details>
+
+    <details class="taller">
+      <summary>
+        <span class="num">2</span>
+        <div><h3>Búsqueda, revisión y verificación de la literatura</h3><p>Estrategia de búsqueda, bases de datos, herramientas de IA, verificación y Zotero</p></div>
+        <span class="flecha">▶</span>
+      </summary>
+      <div class="cuerpo">
+        <div class="tabla-scroll"><table>
+          <tr><th>Tema</th><th>Contenido y actividad</th><th>Producto</th></tr>
+          <tr><td>De la pregunta a la estrategia de búsqueda</td><td>Formular la pregunta de investigación (PICO u otro marco). Palabras clave, sinónimos y operadores booleanos con apoyo de IA.</td><td class="producto">Pregunta y cadena de búsqueda</td></tr>
+          <tr><td>Bases de datos académicas</td><td>Scopus, Google Scholar, repositorios regionales (Redalyc, SciELO). La IA complementa la búsqueda, no la reemplaza.</td><td></td></tr>
+          <tr><td>Herramientas de IA para la literatura</td><td>Consensus y SciSpace: búsqueda y síntesis de evidencia. Connected Papers: mapas de citas. NotebookLM: análisis de un corpus propio de PDFs.</td><td class="producto">Corpus de 10–15 fuentes</td></tr>
+          <tr><td>Verificación de citas y fuentes</td><td>Ejercicio: detectar referencias inventadas. Comprobar DOI, abrir el original y confirmar que dice lo que se cita.</td><td class="producto">Registro de verificación</td></tr>
+          <tr><td>Gestor de referencias</td><td>Zotero: importar, organizar y citar en el procesador de textos. Estilos de citación (APA 7 u otro requerido).</td><td class="producto">Biblioteca en Zotero</td></tr>
+          <tr><td>Matriz de literatura y esquema</td><td>Síntesis de hallazgos, vacíos y aportes. Esquema de la ponencia en formato UBE.</td><td class="producto">Matriz + esquema</td></tr>
+        </table></div>
+        <p class="pronto">Los materiales de este taller se publicarán aquí antes de la sesión.</p>
+      </div>
+    </details>
+
+    <details class="taller">
+      <summary>
+        <span class="num">3</span>
+        <div><h3>Redacción del manuscrito y declaración de uso de IA</h3><p>Estructura, prompts por sección, voz del autor, detectores y declaración</p></div>
+        <span class="flecha">▶</span>
+      </summary>
+      <div class="cuerpo">
+        <div class="tabla-scroll"><table>
+          <tr><th>Tema</th><th>Contenido y actividad</th><th>Producto</th></tr>
+          <tr><td>Estructura del manuscrito</td><td>Estructura IMRyD y formato de ponencia UBE. Dónde aporta la IA y dónde no debe intervenir.</td><td></td></tr>
+          <tr><td>Prompts para cada fase de la escritura</td><td>Introducción, metodología, resultados, discusión, conclusiones y resumen. Uso del proyecto y la matriz como contexto.</td><td class="producto">Borrador por secciones</td></tr>
+          <tr><td>Revisión crítica y voz del autor</td><td>Verificar afirmaciones, datos y coherencia argumentativa. Reescribir con estilo propio. Instalar e invocar una skill de revisión.</td><td class="producto">Borrador revisado</td></tr>
+          <tr><td>Detectores de IA: alcance y límites</td><td>Por qué no son fiables como prueba. La transparencia como estrategia, no la evasión.</td><td></td></tr>
+          <tr><td>Declaración de uso de IA</td><td>Formatos de Elsevier, Springer Nature, IEEE, APA y lineamientos UBE. Redactar la declaración de la propia ponencia.</td><td class="producto">Declaración redactada</td></tr>
+          <tr><td>Cierre y entrega</td><td>Revisión entre pares con la rúbrica. Indicaciones para la entrega final.</td><td class="producto">Ponencia + cuaderno</td></tr>
+        </table></div>
+        <div class="materiales">
+          <a class="boton" href="TALLER%201/RECURSOS/revision-texto-ia.plugin" download><span class="tipo plugin">PLUGIN</span> Plugin revision-texto-ia</a>
+        </div>
+        <p class="pronto">El resto de los materiales de este taller se publicarán aquí antes de la sesión.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="recursos">
+  <div class="envoltura">
+    <h2>Recursos</h2>
+    <p class="intro">Archivos de apoyo para configurar las herramientas y trabajar durante el curso.</p>
+    <div class="rejilla">
+      <div class="tarjeta recurso">
+        <h3>Instrucciones para Claude</h3>
+        <p>Texto de ejemplo para las preferencias de Claude: perfil, uso de evidencia y fuentes, apoyo a la investigación, reproducibilidad y redacción. Adáptelo a su perfil antes de pegarlo.</p>
+        <a class="boton" href="TALLER%201/RECURSOS/INSTRUCCIONES%20CLAUDE.docx" download><span class="tipo docx">DOCX</span> Descargar</a>
+      </div>
+      <div class="tarjeta recurso">
+        <h3>Herramientas de IA para la investigación</h3>
+        <p>Tabla de herramientas por fase de la investigación, desde la búsqueda de literatura hasta la difusión, con su modelo de acceso y enlace oficial.</p>
+        <a class="boton" href="TALLER%201/RECURSOS/Herramientas_IA_Investigacion_Redaccion.docx" download><span class="tipo docx">DOCX</span> Descargar</a>
+      </div>
+      <div class="tarjeta recurso">
+        <h3>Plugin de revisión de texto</h3>
+        <p>Skill para Claude que señala los pasajes de un manuscrito que parecen escritos con IA, propone reemplazos y aplica solo los aprobados en el .docx.</p>
+        <a class="boton" href="TALLER%201/RECURSOS/revision-texto-ia.plugin" download><span class="tipo plugin">PLUGIN</span> Descargar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="evaluacion" class="alterna">
+  <div class="envoltura">
+    <h2>Evaluación</h2>
+    <p class="intro">Al terminar el curso, cada participante entrega dos productos: la <strong>ponencia asistida por IA</strong> en formato CICPE2026, con su declaración de uso de IA, y el <strong>cuaderno de investigación asistida</strong>, con un registro por cada uso (fecha, herramienta, versión, prompt, resultado y verificación).</p>
+
+    <div class="materiales" style="margin:0 0 30px">
+      <a class="boton" href="EVALUACI%C3%93N/Enunciado_Evaluacion_Final.docx" download><span class="tipo docx">DOCX</span> Enunciado de la evaluación final</a>
+      <a class="boton" href="EVALUACI%C3%93N/Formato_Ponencia_CICPE2026.docx" download><span class="tipo docx">DOCX</span> Formato de ponencia CICPE2026</a>
+      <a class="boton" href="EVALUACI%C3%93N/Plantilla_Cuaderno_Investigacion_Asistida.docx" download><span class="tipo docx">DOCX</span> Plantilla del cuaderno</a>
+    </div>
+
+    <div class="rejilla" style="grid-template-columns:1fr">
+      <div class="tarjeta">
+        <h3 style="margin-bottom:16px">Rúbrica: peso de cada criterio</h3>
+        <div class="pesos">
+          <div class="peso"><span>Calidad científica de la ponencia</span><span class="barra"><i style="width:100%"></i></span><strong>30 %</strong></div>
+          <div class="peso"><span>Fuentes y verificación de citas</span><span class="barra"><i style="width:66.7%"></i></span><strong>20 %</strong></div>
+          <div class="peso"><span>Cuaderno de investigación</span><span class="barra"><i style="width:66.7%"></i></span><strong>20 %</strong></div>
+          <div class="peso"><span>Voz del autor y revisión crítica</span><span class="barra"><i style="width:50%"></i></span><strong>15 %</strong></div>
+          <div class="peso"><span>Declaración de uso de IA</span><span class="barra"><i style="width:50%"></i></span><strong>15 %</strong></div>
+        </div>
+        <p style="color:var(--suave);font-size:.92rem;margin:16px 0 0">Cada criterio se valora como excelente (100 % de su peso), aceptable (60 %) o insuficiente (20 %; 0 % si el producto está ausente).</p>
+      </div>
+    </div>
+
+    <h3 style="color:var(--gris);margin-top:34px">Normas de uso de IA</h3>
+    <div class="normas">
+      <div class="tarjeta si">
+        <h3>Permitido (y registrado en el cuaderno)</h3>
+        <ul>
+          <li>Formular la pregunta y la cadena de búsqueda con apoyo de IA.</li>
+          <li>Buscar y sintetizar literatura con Consensus, SciSpace, Connected Papers o NotebookLM.</li>
+          <li>Pedir críticas, contraargumentos y simulaciones de revisión por pares.</li>
+          <li>Mejorar claridad, concisión y corrección de un texto escrito por el autor.</li>
+          <li>Traducir por secciones con glosario y retrotraducción de comprobación.</li>
+        </ul>
+      </div>
+      <div class="tarjeta no">
+        <h3>No permitido</h3>
+        <ul>
+          <li>Pedir a la IA referencias e incorporarlas sin verificarlas.</li>
+          <li>Generar, completar, redondear o «mejorar» datos o resultados.</li>
+          <li>Presentar como propio un texto generado sin revisión crítica.</li>
+          <li>Usar «humanizadores» o parafraseadores para ocultar el uso de IA.</li>
+          <li>Subir datos personales o sensibles, manuscritos inéditos de terceros o revisiones por pares.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="aviso"><strong>Importante:</strong> una sola referencia inexistente, o que no dice lo que se le atribuye, sitúa el criterio de fuentes en el nivel insuficiente. Los detectores de IA no se usan como prueba para calificar; la evidencia del proceso es el cuaderno.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="envoltura">
+    <div>Universidad Bolivariana del Ecuador · Curso «Introducción a la IA generativa para la investigación y la redacción científica»</div>
+    <div>Docente: Dayron Rumbaut-Rangel</div>
+  </div>
+</footer>
+
+</body>
+</html>
