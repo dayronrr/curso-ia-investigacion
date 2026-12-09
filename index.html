@@ -66,7 +66,7 @@
   .boton{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:1px solid var(--linea);background:#fff;color:var(--texto);padding:9px 14px;border-radius:8px;font-size:.93rem;font-weight:500}
   .boton:hover{border-color:var(--rojo);color:var(--rojo-osc)}
   .boton .tipo{font-size:.72rem;font-weight:700;color:#fff;background:var(--gris);border-radius:4px;padding:2px 6px}
-  .tipo.pdf{background:var(--rojo)} .tipo.docx{background:#2B5797} .tipo.pptx{background:#C4501F} .tipo.plugin{background:var(--ambar);color:var(--texto)}
+  .tipo.pdf{background:var(--rojo)} .tipo.docx{background:#2B5797} .tipo.pptx{background:#C4501F} .tipo.plugin{background:var(--ambar);color:var(--texto)} .tipo.video{background:var(--gris)}
   .pronto{color:var(--suave);font-style:italic;font-size:.93rem;margin-top:14px}
 
   .entrega{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid var(--linea);border-left:6px solid var(--rojo);border-radius:12px;padding:18px 22px;margin:0 0 22px}
@@ -110,6 +110,7 @@
       <a href="#talleres">Talleres</a>
       <a href="#recursos">Recursos</a>
       <a href="#evaluacion">Evaluación</a>
+      <a href="#grabaciones">Grabaciones</a>
     </nav>
   </div>
 </header>
@@ -200,7 +201,10 @@
           <tr><td>Gestor de referencias</td><td>Zotero: importar, organizar y citar en el procesador de textos. Estilos de citación (APA 7 u otro requerido).</td><td class="producto">Biblioteca en Zotero</td></tr>
           <tr><td>Matriz de literatura y esquema</td><td>Síntesis de hallazgos, vacíos y aportes. Esquema de la ponencia en formato UBE.</td><td class="producto">Matriz + esquema</td></tr>
         </table></div>
-        <p class="pronto">Los materiales de este taller se publicarán aquí antes de la sesión.</p>
+        <div class="materiales">
+          <a class="boton" href="TALLER%202/DIAPOSITIVAS/Taller_2_Busqueda_Literatura.pdf" target="_blank" rel="noopener"><span class="tipo pdf">PDF</span> Diapositivas del Taller 2</a>
+          <a class="boton" href="TALLER%202/RECURSOS/Prompts_Pregunta_Busqueda_Redaccion.pdf" target="_blank" rel="noopener"><span class="tipo pdf">PDF</span> Prompts para la investigación y la redacción</a>
+        </div>
       </div>
     </details>
 
@@ -221,9 +225,10 @@
           <tr><td>Cierre y entrega</td><td>Revisión entre pares con la rúbrica. Indicaciones para la entrega final.</td><td class="producto">Ponencia + cuaderno</td></tr>
         </table></div>
         <div class="materiales">
+          <a class="boton" href="TALLER%203/DIAPOSITIVAS/Taller_3_Redaccion_Declaracion_IA.pdf" target="_blank" rel="noopener"><span class="tipo pdf">PDF</span> Diapositivas del Taller 3</a>
+          <a class="boton" href="TALLER%203/RECURSOS/Declaracion_Uso_IA_Articulos_Tesis.pdf" target="_blank" rel="noopener"><span class="tipo pdf">PDF</span> Cómo declarar el uso de IA</a>
           <a class="boton" href="TALLER%201/RECURSOS/revision-texto-ia.plugin" download><span class="tipo plugin">PLUGIN</span> Plugin revision-texto-ia</a>
         </div>
-        <p class="pronto">El resto de los materiales de este taller se publicarán aquí antes de la sesión.</p>
       </div>
     </details>
   </div>
@@ -254,9 +259,20 @@
         <p>Skill para Claude que señala los pasajes de un manuscrito que parecen escritos con IA, propone reemplazos y aplica solo los aprobados en el .docx.</p>
         <a class="boton" href="TALLER%201/RECURSOS/revision-texto-ia.plugin" download><span class="tipo plugin">PLUGIN</span> Descargar</a>
       </div>
+      <div class="tarjeta recurso">
+        <h3>Prompts para la investigación y la redacción</h3>
+        <p>Ocho prompts listos para adaptar: pregunta PICO, cadena de búsqueda, estado del arte desde una matriz y cada sección del manuscrito (Introducción, Metodología, Resultados, Discusión y Conclusiones).</p>
+        <a class="boton" href="TALLER%202/RECURSOS/Prompts_Pregunta_Busqueda_Redaccion.pdf" target="_blank" rel="noopener"><span class="tipo pdf">PDF</span> Abrir</a>
+      </div>
+      <div class="tarjeta recurso">
+        <h3>Cómo declarar el uso de IA en artículos y tesis</h3>
+        <p>Guía con los elementos de una declaración, plantillas para artículos y tesis, y una tabla comparativa de las políticas de las principales editoriales, con lista de verificación.</p>
+        <a class="boton" href="TALLER%203/RECURSOS/Declaracion_Uso_IA_Articulos_Tesis.pdf" target="_blank" rel="noopener"><span class="tipo pdf">PDF</span> Abrir</a>
+      </div>
     </div>
   </div>
 </section>
+
 
 <section id="evaluacion" class="alterna">
   <div class="envoltura">
@@ -312,6 +328,21 @@
       </div>
     </div>
     <div class="aviso"><strong>Importante:</strong> una sola referencia inexistente, o que no dice lo que se le atribuye, sitúa el criterio de fuentes en el nivel insuficiente. Los detectores de IA no se usan como prueba para calificar; la evidencia del proceso es el cuaderno.</div>
+  </div>
+</section>
+
+<section id="grabaciones">
+  <div class="envoltura">
+    <h2>Grabaciones de las clases</h2>
+    <p class="intro">Grabaciones de las sesiones sincrónicas. Se abren en Microsoft Stream/SharePoint y pueden pedir que inicie sesión con su cuenta institucional.</p>
+    <div class="rejilla">
+      <div class="tarjeta recurso">
+        <h3>Clase 1</h3>
+        <p>Taller 1 · Fundamentos y uso responsable de la IA.</p>
+        <a class="boton" href="https://istb-my.sharepoint.com/:v:/g/personal/drumbautr_ube_edu_ec/IQD4neP90O2BSa2eZpZz3PNJAZS3boLI8UKZNJt7dRvXqNw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&amp;e=3hGWJs" target="_blank" rel="noopener"><span class="tipo video">VIDEO</span> Ver grabación</a>
+      </div>
+    </div>
+    <p class="pronto">Las grabaciones de las próximas clases se publicarán aquí.</p>
   </div>
 </section>
 
